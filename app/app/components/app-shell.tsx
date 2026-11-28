@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Activity, Compass, Home, Plus, Settings2, WalletCards } from "lucide-react";
 
 const nav = [
@@ -15,10 +15,8 @@ function isActive(pathname: string, href: string) {
   return href === "/app" ? pathname === href : pathname.startsWith(href);
 }
 
-export function AppShell({ children }: Readonly<{ children: React.ReactNode }>) {
+export function AppShell({ children, disconnected = false }: Readonly<{ children: React.ReactNode; disconnected?: boolean }>) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const disconnected = searchParams.get("wallet") === "disconnected";
   return <div className="app-shell">
     <header className="shell-topbar">
       <Link className="shell-brand" href="/"><span className="brand-mark" aria-hidden="true" /><span>Ajo</span></Link>

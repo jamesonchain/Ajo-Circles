@@ -1,0 +1,8 @@
+import Link from "next/link";
+import { ArrowDownLeft, ArrowUpRight, Coins } from "lucide-react";
+import { AppShell, Screen } from "../../components/app-shell";
+import { PageHeader } from "../../components/features";
+import { StateView } from "../../components/state-view";
+import { Button, Money } from "../../components/ui";
+
+export default function MoneyPage() { return <AppShell><Screen><StateView emptyTitle="Your money activity will appear here" emptyDescription="Once you join a circle, deposits, payments, and payouts will be listed here."><PageHeader eyebrow="Your funds" title="Money" description="See your balance and every movement in one place." /><div className="balance-card card"><span className="eyebrow">Available balance</span><strong><Money amount={184.5} size="xl" /></strong><small>≈ $184.50 USD</small><div className="balance-actions"><Button><ArrowDownLeft size={17} /> Get test money</Button><Button variant="secondary"><ArrowUpRight size={17} /> Send</Button></div></div><div className="grid-2"><div className="card stat-card"><span>Protected deposits</span><strong><Money amount={95.0} /></strong><small>Across 2 circles</small></div><div className="card stat-card"><span>Test SOL</span><strong>0.42 SOL</strong><small>For network fees</small></div></div><div className="card state-panel"><div><div className="state-icon"><Coins size={22} /></div><h3>Test money only</h3><p>This preview uses devnet funds with no real-world value. Learn more about the network.</p><Link className="button button-secondary" href="/learn">Learn how it works</Link></div></div></StateView></Screen></AppShell>; }

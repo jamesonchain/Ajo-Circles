@@ -1,0 +1,9 @@
+import Link from "next/link";
+import { ArrowUpRight, Plus } from "lucide-react";
+import { AppShell, Screen } from "../components/app-shell";
+import { HomeContent, PageHeader } from "../components/features";
+import { StateView } from "../components/state-view";
+import { Button, Chip, CircleCard, EmptyState } from "../components/ui";
+import { openCircles } from "../lib/mock";
+
+export default async function AppHomePage({ searchParams }: { searchParams: Promise<{ wallet?: string }> }) { const { wallet } = await searchParams; const disconnected = wallet === "disconnected"; return <AppShell disconnected={disconnected}><Screen>{disconnected ? <><PageHeader eyebrow="Welcome to Ajo" title="Start with your wallet" description="Connect to see your circles, balances, turns, and score." /><EmptyState title="Connect your wallet" description="Your personal circle information stays private until you connect." action={<Link className="button button-primary" href="/app/settings?sheet=account">Connect wallet</Link>} /><div className="section-title"><h2>Explore open circles</h2><Link href="/app/explore">See all</Link></div><div className="circle-carousel">{openCircles.slice(0, 2).map((circle) => <CircleCard circle={circle} href={`/join/${circle.address}`} key={circle.address} />)}</div></> : <StateView emptyTitle="Your circles are waiting" emptyDescription="Create or join a circle to see your balance, next payment, and activity here." action={<Button><Plus size={16} /> Create a circle</Button>}><PageHeader eyebrow="Tuesday, 28 May" title="Good morning, Ada" description="Keep your saving rhythm going." action={<div className="heading-actions"><Chip tone="success">All systems normal</Chip><Link className="button button-secondary" href="/app/explore">Explore circles <ArrowUpRight size={16} /></Link></div>} /><HomeContent /></StateView>}</Screen></AppShell>; }

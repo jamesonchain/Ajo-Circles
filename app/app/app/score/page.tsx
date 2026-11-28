@@ -1,0 +1,9 @@
+import Link from "next/link";
+import { Share2, Sparkles } from "lucide-react";
+import { AppShell, Screen } from "../../components/app-shell";
+import { PageHeader } from "../../components/features";
+import { StateView } from "../../components/state-view";
+import { Avatar, Button, ProgressRing, StatCard } from "../../components/ui";
+import { mockWallet, scoreHistory } from "../../lib/mock";
+
+export default function ScorePage() { return <AppShell><Screen><StateView emptyTitle="Your score starts with your first circle" emptyDescription="Complete a circle and your on-time payments will become part of your public Ajo Score."><PageHeader eyebrow="Your trust history" title="Ajo Score" description="A simple record of how consistently you show up for your circles." action={<Button variant="secondary"><Share2 size={16} /> Share</Button>} /><div className="score-hero card"><div><ProgressRing value={mockWallet.score} label="82" caption="Good rhythm" /><h2>Keep it going</h2><p>Every on-time round helps build a stronger history.</p></div><div className="score-badge"><Sparkles size={18} /><strong>Steady saver</strong><span>Next level at 90</span></div></div><div className="grid-3"><StatCard label="Circles completed" value="3" /><StatCard label="Paid on time" value="24" tint="tint-mint" /><StatCard label="Defaults" value="0" tint="tint-sand" /></div><div className="card detail-card"><h2>Score history</h2><div className="score-history">{scoreHistory.map((item) => <div className="score-history-row" key={item.label}><Avatar name={item.label} size="sm" /><div><strong>{item.label}</strong><small>{item.date}</small></div><span>{item.value}</span></div>)}</div></div><Link href="/score/7d3F...Jzdz" className="public-score-link">View your public score <span>↗</span></Link></StateView></Screen></AppShell>; }

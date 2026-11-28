@@ -1,0 +1,5 @@
+import { CheckCircle2, Clock3, Radio } from "lucide-react";
+import { PublicShell } from "../components/app-shell";
+
+export default function StatusPage() { return <PublicShell><div className="legal-page"><span className="eyebrow">Live service view</span><h1>System status</h1><p className="lead">A simple view of the devnet preview and its supporting services.</p><div className="status-grid"><div className="status-row card"><CheckCircle2 /><div><strong>App</strong><span>Operational</span></div><ChipLike>Operational</ChipLike></div><div className="status-row card"><Radio /><div><strong>Solana devnet RPC</strong><span>Connected for preview reads</span></div><ChipLike>Monitoring</ChipLike></div><div className="status-row card"><Clock3 /><div><strong>Indexer</strong><span>Not enabled in this preview</span></div><ChipLike>Planned</ChipLike></div></div></div></PublicShell>; }
+function ChipLike({ children }: { children: React.ReactNode }) { return <span className="chip chip-success">{children}</span>; }
