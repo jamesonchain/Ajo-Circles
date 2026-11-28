@@ -1,0 +1,16 @@
+import Link from "next/link";
+import { ArrowDownLeft, ArrowUpRight, Bell, ChevronRight, Plus, ShieldCheck } from "lucide-react";
+import { mockCircles, mockWallet, recentActivity, type MockCircle } from "../lib/mock";
+import { Avatar, Button, Chip, CircleCard, Money, ProgressRing, StatCard } from "./ui";
+
+export function PageHeader({ eyebrow, title, description, action }: { eyebrow: string; title: string; description?: string; action?: React.ReactNode }) { return <div className="page-heading"><div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{description && <p>{description}</p>}</div>{action}</div>; }
+
+export function BalanceCard() { return <div className="balance-card card"><div className="balance-top"><div><span className="eyebrow">Your balance</span><strong><Money amount={mockWallet.balance} size="xl" /></strong><small>≈ $184.50 USD</small></div><div className="balance-orb"><span>USDC</span></div></div><div className="balance-actions"><Button><ArrowDownLeft size={17} /> Add money</Button><Button variant="secondary"><ArrowUpRight size={17} /> Send</Button></div></div>; }
+
+export function NextPaymentCard({ circle = mockCircles[0] }: { circle?: MockCircle }) { return <div className="next-card card"><div className="next-card-top"><div><span className="eyebrow">Next payment due</span><h2>{circle.next}</h2><p>{circle.name} · Round {circle.round}</p></div><div className="countdown">2d<span>14h</span></div></div><div className="next-card-foot"><span><ShieldCheck size={15} /> Your deposit protects the circle</span><Link className="button button-primary" href={`/app/circles/${circle.address}`}>Pay now</Link></div></div>; }
+
+export function ActivityList({ limit = 5 }: { limit?: number }) { return <div className="activity-list">{recentActivity.slice(0, limit).map((item) => <Link className="activity-row" href="/app/activity" key={`${item.title}-${item.time}`}><span className={`activity-icon activity-${item.tone}`}>{item.kind.slice(0, 1)}</span><span className="activity-copy"><strong>{item.title}</strong><small>{item.circle} · {item.time}</small></span><span className="activity-amount">{item.amount}</span><ChevronRight size={16} /></Link>)}</div>; }
+
+export function HomeContent() { return <><BalanceCard /><NextPaymentCard /><div className="section-title"><h2>My circles</h2><Link href="/app/circles">See all</Link></div><div className="circle-carousel">{mockCircles.slice(0, 3).map((circle) => <CircleCard circle={circle} key={circle.address} />)}<Link className="circle-card add-circle-card" href="/app/create"><Plus size={24} /><strong>Create a circle</strong><span>Start saving with your people</span></Link></div><div className="home-grid"><div className="score-card card"><div><span className="eyebrow">Ajo Score</span><h2>Good rhythm</h2><p>Keep paying on time to grow your trust history.</p><Link className="text-link" href="/app/score">View your score <ChevronRight size={15} /></Link></div><ProgressRing value={mockWallet.score} label="82" caption="of 100" /></div><div className="card activity-card"><div className="section-title"><h2>Recent activity</h2><Link href="/app/activity">See all</Link></div><ActivityList /></div></div></>; }
+
+export function ActivityIcon({ type }: { type: string }) { return <span className="activity-icon activity-info"><Bell size={16} /></span>; }
